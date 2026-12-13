@@ -1,0 +1,21 @@
+TEMPLE ANIME — MISE EN LIGNE (CLOUDFLARE PAGES)
+
+Ce dossier est un site statique prêt à être téléversé. Aucun compte ni déploiement n'a été effectué à ta place : il faut te connecter au service d'hébergement et valider la publication.
+
+MÉTHODE SIMPLE
+1. Ouvre https://dash.cloudflare.com/ et connecte-toi ou crée un compte avec l'aide d'un parent/tuteur si nécessaire.
+2. Dans Workers & Pages, choisis Create application puis Pages / Direct Upload (le libellé peut varier).
+3. Téléverse le ZIP temple_anime_site.zip ou le dossier temple_anime décompressé.
+4. Donne au projet un nom disponible, par exemple temple-anime-demo, puis lance le déploiement.
+5. Ouvre l'adresse *.pages.dev affichée par Cloudflare pour vérifier le site sur téléphone et ordinateur.
+6. Pour les prochaines mises à jour, téléverse une nouvelle version du dossier/projet.
+
+IMPORTANT AVANT DE PARTAGER PUBLIQUEMENT
+- Les quatre histoires ajoutées sont des contenus originaux de démonstration : les épisodes sont des animatiques textuels, pas des vidéos d'anime complètes.
+- Les lecteurs vidéo/webtoon acceptent les médias que tu ajoutes, mais le catalogue maison actuel est sauvegardé dans le navigateur de l'administrateur seulement.
+- Pour que tout le monde voie les mêmes épisodes et chapitres, il faut ensuite une base de données, un stockage de médias et un panneau d'administration partagé. Cette version statique ne les fournit pas.
+- N'héberge que des vidéos, images, musiques et histoires que tu as créées ou dont la licence autorise explicitement la diffusion publique.
+- Les comptes, les paiements Premium et le vrai téléchargement hors connexion des épisodes ne sont pas activés. Ne collecte pas d'informations personnelles ou de paiements dans cette maquette.
+- Teste les liens, les formulaires et le rendu mobile avant de partager l'adresse.
+
+Documentation officielle : https://developers.cloudflare.com/pages/get-started/direct-upload/

@@ -1,0 +1,28 @@
+TEMPLE ANIME — DÉMARRAGE RAPIDE
+
+1. Pour voir le site : ouvre index.html dans un navigateur moderne.
+2. Pour utiliser le catalogue de découverte en ligne, connecte-toi à Internet. Les fiches peuvent ne pas se charger si le navigateur bloque les requêtes depuis un fichier local.
+3. Pour ajouter une vidéo à « Catalogue Temple anime » :
+   - il faut une URL directe vers un fichier vidéo MP4 ou WebM, hébergé à un endroit que tu contrôles ou qui autorise son intégration ;
+   - colle cette URL dans le champ « URL directe du fichier vidéo » ;
+   - choisis Anime / vidéo puis clique « Ajouter au catalogue » ;
+   - « Regarder ici » ouvre la vidéo dans le lecteur intégré du site.
+4. Pour ajouter un webtoon :
+   - héberge les images des pages que tu as le droit de diffuser ;
+   - colle une URL d'image par ligne, dans l'ordre ;
+   - choisis Webtoon / chapitre puis clique « Ajouter au catalogue » ;
+   - « Lire ici » ouvre les pages dans le lecteur intégré.
+5. Le bouton « Exporter mon catalogue » sauvegarde les entrées au format JSON.
+
+IMPORTANT
+- Cette version est un prototype : le catalogue maison est sauvegardé dans le navigateur de cet appareil seulement. Il n'est pas synchronisé et les autres visiteurs ne verront pas ces entrées.
+- Pour rendre le catalogue public, il faudra héberger le site, les fichiers et un catalogue commun sur un serveur. Le projet actuel ne comprend pas encore de serveur ni de panneau d'administration partagé.
+- AniList fournit des métadonnées, pas les épisodes ni les chapitres. La lecture intégrée fonctionne seulement pour les médias dont tu disposes d'une URL directe compatible.
+- N'ajoute que des contenus que tu as créés, que tu possèdes, ou pour lesquels tu as une autorisation de diffusion. Une page web d'une plateforme vidéo n'est pas une URL directe de fichier vidéo.
+- Les téléchargements hors connexion depuis le catalogue en ligne et les paiements Premium ne sont pas encore implémentés.
+
+HISTOIRES DE DEMONSTRATION
+- La section « Premiers épisodes & chapitres » contient deux épisodes originaux sous forme d'animatique textuel et deux chapitres sous forme de planches stylisées. Ce ne sont pas encore des vidéos animées complètes.
+
+MISE EN LIGNE
+- Suis les étapes dans DEPLOIEMENT_CLOUDFLARE_PAGES.txt. Le site n'est pas publié tant que tu n'as pas téléversé le dossier sur un compte d'hébergement.

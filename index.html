@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10101b">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Temple anime : découvre des animes et webtoons, et prépare ta bibliothèque hors connexion.">
+<title>Temple anime — Animes & Webtoons</title>
+<style>
+:root{--bg:#0d0d16;--panel:#171725;--panel2:#202034;--text:#f7f5ff;--muted:#aaa8c2;--purple:#9b6cff;--pink:#ff65b8;--line:#ffffff14}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer}.topbar{height:72px;display:flex;align-items:center;gap:26px;padding:0 5vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0d0d16ed;backdrop-filter:blur(16px);z-index:10}.brand{font-weight:900;font-size:1.35rem;letter-spacing:-.7px;white-space:nowrap}.brand span{color:var(--pink)}nav{display:flex;gap:20px}nav a{color:var(--muted);text-decoration:none;font-size:.93rem}nav a:hover,nav a.active{color:white}.search{margin-left:auto;max-width:280px;width:100%;position:relative}.search input{width:100%;padding:11px 14px 11px 38px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:white;outline:none}.search input:focus{border-color:var(--purple)}.search:before{content:"⌕";position:absolute;left:13px;top:6px;font-size:1.4rem;color:var(--muted)}.avatar{border:0;border-radius:50%;width:38px;height:38px;color:white;background:linear-gradient(135deg,var(--purple),var(--pink));font-weight:800}.hero{padding:58px 5vw 42px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;min-height:410px;background:radial-gradient(ellipse at 78% 35%,#6934a933,transparent 42%),radial-gradient(ellipse at 15% 0%,#392f7733,transparent 40%)}.eyebrow{color:#c6a9ff;font-size:.78rem;letter-spacing:2px;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(2.3rem,5vw,4.7rem);line-height:1.02;letter-spacing:-2px;margin:16px 0}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#b79aff,#ff81c8);color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:540px;line-height:1.7}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800}.primary{color:white;background:linear-gradient(100deg,#8b5cf6,#d946a7)}.secondary{color:white;background:#ffffff12;border:1px solid var(--line)}.hero-art{height:300px;position:relative;display:flex;align-items:center;justify-content:center}.orb{width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc2eb,#8e5cf5 40%,#242044 72%);box-shadow:0 0 90px #8b5cf655;display:grid;place-items:center;font-size:7rem;transform:rotate(-8deg)}.floating{position:absolute;padding:13px 16px;background:#171725dd;border:1px solid #ffffff20;border-radius:14px;box-shadow:0 12px 35px #0005;font-weight:750}.floating small{display:block;color:var(--muted);font-weight:500;margin-top:4px}.f1{top:24px;right:4%}.f2{bottom:25px;left:2%}.section{padding:25px 5vw 34px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}.section h2{font-size:1.55rem;letter-spacing:-.5px;margin:0}.sub{color:var(--muted);font-size:.9rem;margin-top:6px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--muted);padding:8px 13px}.tab.active{background:#9b6cff25;border-color:#9b6cff88;color:white}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}.card{min-width:0;cursor:pointer}.poster{height:230px;border-radius:15px;position:relative;overflow:hidden;display:flex;align-items:end;padding:15px;background:var(--art,linear-gradient(135deg,#5433a7,#eb78ad));transition:transform .2s,filter .2s}.card:hover .poster{transform:translateY(-4px);filter:brightness(1.12)}.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#090912dd 100%)}.poster .symbol{position:absolute;inset:0;display:grid;place-items:center;font-size:4.4rem;opacity:.9;text-shadow:0 8px 35px #0005}.poster .tag{z-index:1;position:relative;background:#11111bc9;border:1px solid #ffffff25;border-radius:7px;padding:5px 8px;font-size:.7rem;font-weight:800}.card h3{font-size:.98rem;margin:12px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px}.rating{color:#ffd479}.webtoon .poster{height:260px}.webtoon .symbol{font-size:5rem}.empty{display:none;color:var(--muted);padding:30px 0}.banner{margin:15px 5vw 45px;padding:27px 30px;border:1px solid #ffffff15;border-radius:20px;background:linear-gradient(105deg,#38205b,#22203c 55%,#4b2046);display:flex;align-items:center;justify-content:space-between;gap:20px}.banner h2{margin:0 0 7px}.banner p{margin:0;color:#d2c9e7}.footer{padding:28px 5vw;border-top:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:.85rem}.notice{font-size:.78rem;color:#8886a3;max-width:800px;line-height:1.6}.modal{display:none;position:fixed;inset:0;z-index:30;background:#05050be8;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px;position:relative}.close{position:absolute;right:16px;top:14px;border:0;border-radius:8px;background:#ffffff15;color:white;padding:7px 11px}.modal-box h2{margin-top:0}.demo-screen{height:180px;border-radius:12px;background:linear-gradient(135deg,#272047,#0c0c14);display:grid;place-items:center;font-size:3rem;margin:15px 0}.modal-box p{color:var(--muted);line-height:1.6}.import-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.import-actions{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.file-label{display:inline-flex;align-items:center;gap:8px;background:#ffffff12;border:1px solid var(--line);border-radius:12px;padding:12px 15px;font-weight:750;cursor:pointer}.file-label input{display:none}.local-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}.local-item{display:flex;gap:12px;align-items:center;background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.local-item .file-icon{width:45px;height:45px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;background:#9b6cff25;font-size:1.3rem}.local-item .file-info{min-width:0;flex:1}.local-item strong{display:block;overflow-wrap:anywhere}.local-item small{display:block;color:var(--muted);margin-top:4px}.local-item button{padding:8px 10px}.viewer{display:none;position:fixed;inset:0;z-index:40;background:#05050bf2;align-items:center;justify-content:center;padding:16px}.viewer.open{display:flex}.viewer-box{width:min(1000px,100%);max-height:95vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}.viewer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.viewer-content{display:grid;place-items:center;min-height:200px;background:#080811;border-radius:12px;overflow:hidden}.viewer-content video{max-width:100%;max-height:70vh}.viewer-content img{display:block;max-width:100%;max-height:70vh;object-fit:contain}.viewer-content iframe{width:100%;height:70vh;border:0;background:white}.viewer-pages{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px}.viewer-pages button:disabled{opacity:.35;cursor:not-allowed}.storage-line{color:var(--muted);font-size:.85rem;margin-top:10px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr .7fr}.hero-art{height:240px}.orb{width:190px;height:190px;font-size:5rem}.poster{height:200px}}
+@media(max-width:620px){.topbar{padding:0 4vw;height:auto;min-height:65px;gap:12px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.brand{font-size:1.15rem}nav{order:3;width:100%;justify-content:space-between;padding:6px 0 1px}nav a{font-size:.85rem}.search{max-width:none;flex:1;min-width:100px}.search input{padding:9px 8px 9px 32px}.hero{padding:40px 5vw 24px;grid-template-columns:1fr;min-height:auto}.hero h1{font-size:2.8rem}.hero-art{height:190px}.orb{width:155px;height:155px;font-size:4rem}.f1{right:4%;top:0}.f2{left:0;bottom:0}.floating{font-size:.8rem;padding:9px 11px}.section{padding:22px 5vw}.section-head{align-items:start;flex-direction:column}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.poster{height:205px}.webtoon .poster{height:230px}.banner{margin:5px 5vw 30px;padding:22px;align-items:start;flex-direction:column}.footer{padding:24px 5vw}}
+
+.online-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 18px}.online-tools input{flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:white}.online-tools button{white-space:nowrap}.online-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.online-card{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:15px;min-width:0}.online-cover{width:100%;height:210px;object-fit:cover;background:var(--panel2);display:block}.online-info{padding:12px}.online-info h3{margin:0 0 7px;font-size:.98rem}.online-info p{color:var(--muted);font-size:.8rem;line-height:1.5;margin:0 0 10px}.online-links{display:flex;gap:7px;flex-wrap:wrap}.online-links a{font-size:.78rem;color:#e5d8ff;text-decoration:none;border:1px solid #9b6cff55;background:#9b6cff18;border-radius:8px;padding:7px 9px}.online-status{color:var(--muted);font-size:.86rem;line-height:1.5;margin:8px 0}.online-note{border-left:3px solid var(--purple);padding:10px 13px;background:#9b6cff10;border-radius:0 10px 10px 0;color:var(--muted);font-size:.82rem;line-height:1.55}.online-cover-wrap{position:relative}.online-score{position:absolute;bottom:8px;left:8px;background:#090912dc;padding:5px 8px;border-radius:7px;font-size:.75rem}
+@media(max-width:900px){.online-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.online-cover{height:190px}}
+@media(max-width:620px){.online-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.online-cover{height:180px}.online-info{padding:10px}.online-tools{align-items:stretch}.online-tools input{min-width:100%;}}
+
+
+.story-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.story-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.story-art{height:150px;display:grid;place-items:center;font-size:3.7rem;background:radial-gradient(circle at 70% 20%,#e8c17a88,transparent 25%),linear-gradient(135deg,#16294c,#6942a2 58%,#dc77a7)}
+.story-card:nth-child(2) .story-art{background:linear-gradient(135deg,#143b3a,#347e75 55%,#c3b46d)}
+.story-card:nth-child(3) .story-art{background:linear-gradient(135deg,#39214f,#a24b84 55%,#efb6a0)}
+.story-card:nth-child(4) .story-art{background:linear-gradient(135deg,#14233e,#3b6da5 55%,#b7d9e4)}
+.story-card .story-copy{padding:14px}
+.story-card h3{margin:0 0 6px;font-size:1rem}
+.story-card p{color:var(--muted);font-size:.82rem;line-height:1.5;min-height:38px}
+.story-card .btn{width:100%}
+.story-label{font-size:.72rem;color:#d9c8ff;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.story-reader{display:none;position:fixed;inset:0;z-index:60;background:#05050bf5;overflow:auto;padding:16px}
+.story-reader.open{display:block}
+.story-reader-inner{max-width:850px;margin:20px auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.story-reader-head{display:flex;justify-content:space-between;align-items:start;gap:15px}
+.story-reader-head h2{margin:4px 0 15px}
+.story-scene{min-height:260px;border-radius:15px;padding:24px;display:flex;flex-direction:column;justify-content:end;gap:10px;background:radial-gradient(circle at 50% 15%,#ffdb9b99,transparent 25%),linear-gradient(160deg,#172a4c,#4e397b 58%,#0d101e);margin:14px 0}
+.story-scene .scene-emoji{font-size:4rem}
+.story-scene p{max-width:650px;line-height:1.7;margin:0;color:#f2ecff}
+.story-scene small{color:#d3c3ff;font-weight:800;letter-spacing:1px}
+.story-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.story-nav span{color:var(--muted);font-size:.85rem}
+.comic-page{max-width:620px;margin:14px auto;background:#f5e7cf;color:#252039;border:5px solid #f5e7cf;border-radius:8px;padding:12px}
+.comic-panel{min-height:160px;border:3px solid #252039;margin:10px 0;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#c9d8dc,#f5e7cf 65%,#e8b3a0)}
+.comic-panel:nth-child(even){background:linear-gradient(145deg,#b8b1d7,#e8d4c2 60%,#9ab7c5)}
+.comic-panel .panel-art{font-size:2.4rem;text-align:center}
+.comic-panel p{font-weight:750;line-height:1.5;margin:12px 0 0}
+.story-reader .notice{margin-top:14px}
+@media(max-width:900px){.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.story-grid{grid-template-columns:1fr 1fr;gap:10px}.story-art{height:115px}.story-card .story-copy{padding:10px}.story-card p{min-height:60px}.story-reader-inner{padding:12px}.story-scene{min-height:300px;padding:18px}.comic-panel{min-height:145px;padding:12px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" style="color:inherit;text-decoration:none">Temple <span>anime</span> ✦</a>
+  <nav><a href="#animes" class="active">Animes</a><a href="#webtoons">Webtoons</a><a href="#catalogue-maison">Lire ici</a><a href="#decouvrir">Découvrir</a><a href="#premium">Premium</a></nav>
+  <label class="search"><input id="search" type="search" placeholder="Rechercher un titre…" aria-label="Rechercher un titre"></label>
+  <button class="avatar" aria-label="Profil" onclick="showNotice()">NV</button>
+</header>
+<main>
+<section class="hero" id="decouvrir">
+  <div>
+    <div class="eyebrow">✦ Ton prochain univers t’attend</div>
+    <h1>Lis. Regarde.<br><em>Vis l’aventure.</em></h1>
+    <p>Découvre des univers extraordinaires, explore de nouvelles histoires et retrouve tes prochaines obsessions anime et webtoon au même endroit.</p>
+    <div class="actions"><a class="btn primary" href="#animes" style="text-decoration:none">▶ Explorer les animes</a><a class="btn secondary" href="#webtoons" style="text-decoration:none">▤ Lire des webtoons</a><button class="btn secondary" id="install-btn" style="display:none" onclick="installApp()">＋ Installer l’application</button></div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="orb">猫</div><div class="floating f1">✦ À découvrir<small>Des mondes sans limites</small></div><div class="floating f2">♡ Ma bibliothèque<small>Garde tes favoris</small></div></div>
+</section>
+
+
+<section class="section" id="histoires-originales">
+  <div class="section-head"><div><h2>Premiers épisodes & chapitres <span style="color:var(--pink)">✦</span></h2><div class="sub">Deux mini-histoires originales pour tester les lecteurs de Temple anime.</div></div></div>
+  <div class="online-note" style="margin-bottom:16px">Contenus de démonstration originaux : l’épisode est présenté sous forme d’animatique textuel (pas encore une vidéo animée), et le webtoon sous forme de planches illustrées stylisées. Ils permettent de tester la navigation avant d’ajouter tes médias autorisés.</div>
+  <div class="story-grid">
+    <article class="story-card"><div class="story-art">🔥</div><div class="story-copy"><div class="story-label">Anime • Épisode 1</div><h3>Les Gardiens du Temple</h3><p>La flamme s’éveille quand Aïko découvre un ancien sanctuaire.</p><button class="btn primary" onclick="openStory('episode')">▶ Lancer l’épisode démo</button></div></article>
+    <article class="story-card"><div class="story-art">🌙</div><div class="story-copy"><div class="story-label">Anime • Épisode 2</div><h3>Les Gardiens du Temple</h3><p>Une lueur inconnue révèle le chemin vers la porte oubliée.</p><button class="btn primary" onclick="openStory('episode2')">▶ Lancer l’épisode démo</button></div></article>
+    <article class="story-card"><div class="story-art">👑</div><div class="story-copy"><div class="story-label">Webtoon • Chapitre 1</div><h3>La Couronne oubliée</h3><p>Mira trouve une couronne qui murmure son nom.</p><button class="btn primary" onclick="openStory('chapter')">▤ Lire le chapitre</button></div></article>
+    <article class="story-card"><div class="story-art">✨</div><div class="story-copy"><div class="story-label">Webtoon • Chapitre 2</div><h3>La Couronne oubliée</h3><p>Une énigme s’inscrit dans la lumière au cœur des ruines.</p><button class="btn primary" onclick="openStory('chapter2')">▤ Lire le chapitre</button></div></article>
+  </div>
+</section>
+
+<section class="section" id="catalogue-en-ligne">
+  <div class="section-head"><div><h2>Catalogue connecté <span style="color:var(--pink)">✦</span></h2><div class="sub">Les fiches servent à découvrir des titres. La lecture directe est proposée pour les contenus intégrés à Temple anime.</div></div></div>
+  <div class="online-tools">
+    <input id="online-search" type="search" placeholder="Chercher un anime ou un manga…" aria-label="Chercher dans le catalogue connecté">
+    <button class="tab active" id="online-anime" type="button">Animes</button>
+    <button class="tab" id="online-manga" type="button">Mangas / webtoons</button>
+    <button class="btn primary" id="online-search-btn" type="button">Rechercher</button>
+  </div>
+  <div class="online-note">Les fiches viennent d’une base de métadonnées. Elles ne contiennent pas les épisodes ou les chapitres. Les contenus réellement lisibles doivent être ajoutés à la bibliothèque Temple anime avec les droits nécessaires.</div>
+  <p class="online-status" id="online-status" role="status">Chargement du catalogue…</p>
+  <div class="online-grid" id="online-grid"></div>
+</section>
+
+<section class="section" id="animes">
+  <div class="section-head"><div><h2>À l’affiche <span style="color:var(--pink)">✦</span></h2><div class="sub">Des aventures à ajouter à ta liste</div></div><div class="tabs" data-filter="anime"><button class="tab active" data-value="Tous">Tous</button><button class="tab" data-value="Action">Action</button><button class="tab" data-value="Fantasy">Fantasy</button><button class="tab" data-value="Romance">Romance</button></div></div>
+  <div class="grid" id="anime-grid">
+    <article class="card" data-kind="anime" data-genre="Action" data-title="Neon Ronin"><div class="poster" style="--art:linear-gradient(145deg,#172f5e,#9b3b87 55%,#f2a66d)"><span class="symbol">⚔️</span><span class="tag">ACTION</span></div><h3>Neon Ronin</h3><div class="meta"><span>Science-fiction</span><span class="rating">★ 9.1</span></div></article>
+    <article class="card" data-kind="anime" data-genre="Fantasy" data-title="Les Gardiens d’Aube"><div class="poster" style="--art:linear-gradient(145deg,#1b665d,#68c7b2 48%,#e7c17e)"><span class="symbol">🌿</span><span class="tag">FANTASY</span></div><h3>Les Gardiens d’Aube</h3><div class="meta"><span>Aventure</span><span class="rating">★ 8.8</span></div></article>
+    <article class="card" data-kind="anime" data-genre="Romance" data-title="Un été à Kyoto"><div class="poster" style="--art:linear-gradient(145deg,#734a9e,#ef8eae 55%,#ffdca3)"><span class="symbol">🌸</span><span class="tag">ROMANCE</span></div><h3>Un été à Kyoto</h3><div class="meta"><span>Tranche de vie</span><span class="rating">★ 8.6</span></div></article>
+    <article class="card" data-kind="anime" data-genre="Action" data-title="Éclipse Zéro"><div class="poster" style="--art:linear-gradient(145deg,#111827,#5e2c85 52%,#ed5d6e)"><span class="symbol">☄️</span><span class="tag">ACTION</span></div><h3>Éclipse Zéro</h3><div class="meta"><span>Fantastique</span><span class="rating">★ 9.3</span></div></article>
+    <article class="card" data-kind="anime" data-genre="Fantasy" data-title="Le Royaume des Brumes"><div class="poster" style="--art:linear-gradient(145deg,#253d62,#687eac 50%,#d7b9c9)"><span class="symbol">🌙</span><span class="tag">FANTASY</span></div><h3>Le Royaume des Brumes</h3><div class="meta"><span>Magie</span><span class="rating">★ 8.9</span></div></article>
+  </div><div class="empty" id="anime-empty">Aucun titre ne correspond à ta recherche.</div>
+</section>
+<section class="section" id="webtoons">
+  <div class="section-head"><div><h2>Webtoons populaires <span style="color:var(--purple)">▤</span></h2><div class="sub">Des histoires à faire défiler sans fin</div></div><div class="tabs" data-filter="webtoon"><button class="tab active" data-value="Tous">Tous</button><button class="tab" data-value="Action">Action</button><button class="tab" data-value="Fantasy">Fantasy</button><button class="tab" data-value="Romance">Romance</button></div></div>
+  <div class="grid" id="webtoon-grid">
+    <article class="card webtoon" data-kind="webtoon" data-genre="Fantasy" data-title="La Couronne oubliée"><div class="poster" style="--art:linear-gradient(145deg,#5c2c77,#c36a9b 50%,#f4c8a1)"><span class="symbol">👑</span><span class="tag">FANTASY</span></div><h3>La Couronne oubliée</h3><div class="meta"><span>42 chapitres</span><span class="rating">★ 9.5</span></div></article>
+    <article class="card webtoon" data-kind="webtoon" data-genre="Action" data-title="Niveau Maximum"><div class="poster" style="--art:linear-gradient(145deg,#102a52,#3e75b5 52%,#a5d8e8)"><span class="symbol">⚡</span><span class="tag">ACTION</span></div><h3>Niveau Maximum</h3><div class="meta"><span>67 chapitres</span><span class="rating">★ 9.2</span></div></article>
+    <article class="card webtoon" data-kind="webtoon" data-genre="Romance" data-title="Nos jours en fleurs"><div class="poster" style="--art:linear-gradient(145deg,#8c486a,#ed9bba 52%,#ffe1bd)"><span class="symbol">💗</span><span class="tag">ROMANCE</span></div><h3>Nos jours en fleurs</h3><div class="meta"><span>28 chapitres</span><span class="rating">★ 9.0</span></div></article>
+    <article class="card webtoon" data-kind="webtoon" data-genre="Fantasy" data-title="Le Pacte des étoiles"><div class="poster" style="--art:linear-gradient(145deg,#202653,#6757b2 50%,#e6a6db)"><span class="symbol">✨</span><span class="tag">FANTASY</span></div><h3>Le Pacte des étoiles</h3><div class="meta"><span>35 chapitres</span><span class="rating">★ 9.4</span></div></article>
+    <article class="card webtoon" data-kind="webtoon" data-genre="Action" data-title="Dernier adversaire"><div class="poster" style="--art:linear-gradient(145deg,#3a202c,#a34b5b 52%,#e9a36d)"><span class="symbol">🔥</span><span class="tag">ACTION</span></div><h3>Dernier adversaire</h3><div class="meta"><span>51 chapitres</span><span class="rating">★ 8.7</span></div></article>
+  </div><div class="empty" id="webtoon-empty">Aucun titre ne correspond à ta recherche.</div>
+</section>
+
+<section class="section" id="catalogue-maison">
+  <div class="section-head"><div><h2>Catalogue Temple anime <span style="color:var(--pink)">▶</span></h2><div class="sub">Les vidéos et chapitres ajoutés ici s’ouvrent directement dans Temple anime.</div></div></div>
+  <div class="online-note" style="margin-bottom:14px">Version de test : les entrées ajoutées sont enregistrées dans ce navigateur uniquement. Pour les rendre visibles à tous, il faudra publier les fichiers autorisés et le catalogue sur un hébergement web.</div>
+  <div class="online-grid" id="house-grid"></div>
+  <p class="online-status" id="house-status">Aucun contenu ajouté au catalogue maison pour le moment.</p>
+</section>
+<section class="section" id="gestion-contenus">
+  <div class="section-head"><div><h2>Gestionnaire de contenus <span style="color:var(--purple)">＋</span></h2><div class="sub">Ajoute tes propres médias autorisés au catalogue, sans envoyer les visiteurs vers une autre plateforme.</div></div></div>
+<div class="import-panel" id="admin-login-panel">
+  <p class="notice">Connexion réservée à l’administrateur. Le mot de passe n’est pas enregistré dans la page.</p>
+
+  <form id="admin-login-form">
+    <div class="online-tools">
+      <input id="admin-password" type="password" autocomplete="current-password" required placeholder="Mot de passe administrateur">
+      <button class="btn primary" type="submit">Se connecter</button>
+    </div>
+  </form>
+
+  <p class="notice" id="admin-status" role="status">Connecte-toi pour ajouter ou retirer un contenu.</p>
+
+  <button class="btn secondary" id="admin-logout" type="button" hidden>Se déconnecter</button>
+</div>
+
+<form class="import-panel" id="house-form" hidden>
+  <div class="online-tools">
+    <input id="house-title" required maxlength="100" placeholder="Titre de l’anime ou du webtoon">
+    <select id="house-type" aria-label="Type de contenu" style="background:var(--panel);color:white;border:1px solid var(--line);border-radius:12px;padding:12px">
+      <option value="anime">Anime / vidéo</option>
+      <option value="webtoon">Webtoon / chapitre</option>
+    </select>
+  </div>
+
+  <div class="online-tools">
+    <input id="house-cover" type="url" placeholder="URL de l’affiche (facultatif)">
+    <input id="house-video" type="url" placeholder="URL directe du fichier vidéo MP4/WebM">
+  </div>
+
+  <div class="online-tools">
+    <textarea id="house-pages" rows="3" placeholder="Pour un webtoon : URL directe d’une image par ligne, dans l’ordre du chapitre" style="width:100%;background:var(--panel);color:white;border:1px solid var(--line);border-radius:12px;padding:12px"></textarea>
+  </div>
+
+  <p class="notice">Utilise uniquement des fichiers dont tu possèdes les droits ou dont la licence autorise la diffusion. Pour les vidéos, indique l’adresse directe d’un fichier vidéo. Pour un webtoon, ajoute les adresses directes des images du chapitre.</p>
+
+  <div class="actions">
+    <button class="btn primary" type="submit">＋ Ajouter au catalogue</button>
+    <button class="btn secondary" type="button" id="export-house">Exporter mon catalogue</button>
+  </div>
+
+  <p class="notice" id="house-form-status" role="status">Les contenus publiés sont partagés avec tous les visiteurs.</p>
+</form>
+
+<form class="import-panel" id="chapter-form" hidden>
+  <h3>＋ Ajouter un chapitre</h3>
+
+  <input
+    id="chapter-work-id"
+    type="number"
+    min="1"
+    required
+    placeholder="Identifiant du webtoon"
+  >
+
+  <input
+    id="chapter-number"
+    type="number"
+    min="1"
+    required
+    placeholder="Numéro du chapitre"
+  >
+
+  <input
+    id="chapter-title"
+    type="text"
+    maxlength="100"
+    required
+    placeholder="Titre du chapitre"
+  >
+
+  <textarea
+    id="chapter-pages"
+    rows="6"
+    required
+    placeholder="Une URL d'image par ligne, dans l'ordre des pages"
+    style="width:100%;background:var(--panel);color:white;border:1px solid var(--line);border-radius:12px;padding:12px"
+  ></textarea>
+
+  <button class="btn primary" type="submit">
+    ＋ Publier le chapitre
+  </button>
+
+  <p id="chapter-form-status" class="notice" role="status"></p>
+</form>
+  
+  
+</section>
+<section class="section" id="importer">
+  <div class="section-head"><div><h2>Importer mes contenus <span style="color:var(--pink)">＋</span></h2><div class="sub">Ajoute des fichiers que tu possèdes ou que tu es autorisé à utiliser, puis ouvre-les sans connexion.</div></div></div>
+  <div class="import-panel">
+    <p style="margin-top:0;color:var(--muted);line-height:1.65">Cette version peut enregistrer localement des vidéos d’anime (MP4/WebM), des pages de webtoon (images) et des fichiers PDF. Les fichiers restent dans le stockage de ce navigateur sur cet appareil. La capacité disponible dépend de ton téléphone et du navigateur.</p>
+    <div class="import-actions">
+      <label class="file-label">▶ Importer des vidéos <input id="anime-files" type="file" accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogv" multiple></label>
+      <label class="file-label">▤ Importer un webtoon <input id="toon-files" type="file" accept="image/*,application/pdf,.pdf" multiple></label>
+    </div>
+    <div id="import-status" class="notice" role="status">Aucun fichier importé. Sélectionne les fichiers depuis ton appareil.</div>
+    <div class="storage-line" id="storage-info">Stockage local : vérification…</div>
+    <div id="local-content-list" class="local-list"></div>
+  </div>
+</section>
+
+<section class="section" id="hors-ligne">
+  <div class="section-head"><div><h2>Ma bibliothèque hors ligne <span style="color:var(--pink)">⬇</span></h2><div class="sub">Les téléchargements de démonstration apparaîtront ici sur cet appareil.</div></div></div>
+  <div id="offline-list" style="display:grid;gap:10px"></div>
+  <p class="notice" id="offline-empty">Aucun élément enregistré pour le moment. Dans cette maquette, les boutons génèrent des fiches de démonstration. Les vrais épisodes et chapitres nécessitent des fichiers autorisés reliés au site.</p>
+</section>
+<section class="section" id="premium">
+  <div class="section-head"><div><h2>Temple anime <span style="color:var(--purple)">PREMIUM</span></h2><div class="sub">Des options supplémentaires, sans bloquer la découverte gratuite.</div></div></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+    <article class="card" style="cursor:default"><div class="poster" style="height:145px;--art:linear-gradient(135deg,#302050,#925de4)"><span class="symbol">⬇</span><span class="tag">PREMIUM</span></div><h3>Téléchargements étendus</h3><div class="meta"><span>À configurer</span><span>✦</span></div></article>
+    <article class="card" style="cursor:default"><div class="poster" style="height:145px;--art:linear-gradient(135deg,#58234b,#e65c9f)"><span class="symbol">📚</span><span class="tag">PREMIUM</span></div><h3>Bibliothèque améliorée</h3><div class="meta"><span>À configurer</span><span>✦</span></div></article>
+    <article class="card" style="cursor:default"><div class="poster" style="height:145px;--art:linear-gradient(135deg,#1d425d,#46a6b7)"><span class="symbol">✨</span><span class="tag">PREMIUM</span></div><h3>Lecture sans publicité</h3><div class="meta"><span>À configurer</span><span>✦</span></div></article>
+  </div>
+  <p class="notice">Les options premium sont des éléments de présentation : aucun paiement n’est activé dans cette version. Les comptes utilisateurs sont volontairement reportés à une étape ultérieure.</p>
+</section>
+<section class="banner"><div><h2>Ta prochaine histoire commence ici.</h2><p>Crée ta bibliothèque et retrouve facilement tes favoris.</p></div><button class="btn primary" onclick="showNotice()">Découvrir les options premium ↗</button></section>
+</main>
+<footer class="footer"><div><strong style="color:white">Temple anime ✦</strong><br>Tes univers anime et webtoon, réunis.</div><div class="notice">Version de test : les fiches de découverte viennent d’une API de métadonnées. La lecture directe fonctionne pour les vidéos et images que le propriétaire ajoute au catalogue maison. Les entrées sont locales à ce navigateur; une publication publique et des droits de diffusion sont nécessaires pour un vrai service. Les comptes et paiements ne sont pas activés.</div><div>© 2026 Temple anime</div></footer>
+<div class="viewer" id="local-viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" onclick="if(event.target===this)closeLocalViewer()"><div class="viewer-box"><div class="viewer-head"><strong id="viewer-title">Contenu local</strong><button class="btn secondary" onclick="closeLocalViewer()">Fermer ✕</button></div><div class="viewer-content" id="viewer-content"></div><div class="viewer-pages" id="viewer-pages" style="display:none"><button class="btn secondary" id="prev-page">← Précédent</button><span id="page-count" class="notice"></span><button class="btn secondary" id="next-page">Suivant →</button></div></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if(event.target===this)closeModal()"><div class="modal-box"><button class="close" onclick="closeModal()" aria-label="Fermer">✕</button><div class="eyebrow">TEMPLE ANIME • DÉMO</div><h2 id="modal-title">Titre</h2><div class="demo-screen">▶</div><p id="modal-copy">Ceci est un aperçu de démonstration. Le lecteur vidéo ou le lecteur de chapitres sera connecté lorsque les contenus autorisés seront ajoutés.</p><div class="actions"><button class="btn primary" id="download-btn" onclick="downloadDemo()">⬇ Télécharger la fiche de démonstration</button><button class="btn secondary" onclick="closeModal()">Fermer</button></div></div></div>
+
+<div class="story-reader" id="story-reader" role="dialog" aria-modal="true" aria-labelledby="story-reader-title" onclick="if(event.target===this)closeStory()">
+  <div class="story-reader-inner">
+    <div class="story-reader-head"><div><div class="eyebrow">TEMPLE ANIME • HISTOIRE ORIGINALE</div><h2 id="story-reader-title">Histoire</h2></div><button class="close" onclick="closeStory()" aria-label="Fermer le lecteur">✕</button></div>
+    <div id="story-reader-content"></div>
+    <div class="story-nav"><button class="btn secondary" id="story-prev" onclick="changeStory(-1)">← Précédent</button><span id="story-counter">1 / 1</span><button class="btn primary" id="story-next" onclick="changeStory(1)">Suivant →</button></div>
+    <p class="notice">Prototype de lecture : les épisodes sont des animatiques textuels et les chapitres des planches stylisées, créés pour cette démo. Pour publier des épisodes vidéo complets, ajoute des fichiers originaux ou dont tu as l’autorisation de diffusion.</p>
+  </div>
+</div>
+
+<script>
+
+const demoStories = {
+  episode: {
+    title:"Les Gardiens du Temple — Épisode 1 : La flamme éveillée",
+    scenes:[
+      {emoji:"🌲",label:"SCÈNE 1 • LE SENTIER",text:"À la tombée du soir, Aïko suit une petite lumière entre les arbres. Le vieux sentier s’arrête devant une porte de pierre couverte de symboles."},
+      {emoji:"🗝️",label:"SCÈNE 2 • LE SCEAU",text:"Quand Aïko pose la main sur le sceau, une flamme bleue apparaît dans sa paume. Une voix paisible murmure : « Le temple t’attend depuis longtemps. »"},
+      {emoji:"🔥",label:"SCÈNE 3 • L’ÉVEIL",text:"La porte s’ouvre. Derrière elle, des milliers de lucioles illuminent une salle immense. Aïko fait un pas en avant : son aventure commence."}
+    ]
+  },
+  episode2: {
+    title:"Les Gardiens du Temple — Épisode 2 : La porte des étoiles",
+    scenes:[
+      {emoji:"✨",label:"SCÈNE 1 • LA SALLE CACHÉE",text:"Au matin, Aïko découvre une carte flottant au-dessus d’un bassin. Trois étoiles s’allument et dessinent un chemin vers la montagne."},
+      {emoji:"🌉",label:"SCÈNE 2 • LE PONT DE BRUME",text:"Un pont apparaît au-dessus du vide. Chaque pas fait résonner une note. Aïko comprend qu’il faut avancer au rythme de la mélodie."},
+      {emoji:"🌌",label:"SCÈNE 3 • LE MESSAGE",text:"De l’autre côté, une constellation prend la forme d’un dragon. « Cherche les autres gardiens », dit la voix. Au loin, une seconde flamme répond."}
+    ]
+  },
+  chapter: {
+    title:"La Couronne oubliée — Chapitre 1 : Le murmure des ruines",
+    scenes:[
+      {emoji:"🏚️",label:"PLANCHE 1",text:"Mira explore les ruines derrière la vieille bibliothèque. Une couronne dorée repose sous les racines d’un arbre immense."},
+      {emoji:"👑",label:"PLANCHE 2",text:"Dès qu’elle touche le métal, les feuilles se mettent à briller. Une voix minuscule prononce son nom : « Mira… enfin. »"},
+      {emoji:"🌟",label:"PLANCHE 3",text:"Des lettres lumineuses apparaissent sur le sol : « Trois portes, une seule vérité. » Mira serre la couronne et regarde les trois arches."},
+      {emoji:"🚪",label:"PLANCHE 4",text:"La porte du milieu s’ouvre toute seule. De l’autre côté, une silhouette l’attend, tenant une lanterne semblable à une étoile."}
+    ]
+  },
+  chapter2: {
+    title:"La Couronne oubliée — Chapitre 2 : L’énigme des trois portes",
+    scenes:[
+      {emoji:"🔱",label:"PLANCHE 1",text:"La silhouette se présente comme Néo, gardien des archives. Il avertit Mira : chaque porte montre un souvenir, mais une seule révèle le présent."},
+      {emoji:"🪞",label:"PLANCHE 2",text:"Derrière la première porte, Mira voit une ville sous la neige. Derrière la seconde, elle aperçoit son propre reflet portant une couronne noire."},
+      {emoji:"🕯️",label:"PLANCHE 3",text:"La troisième porte est vide, à l’exception d’une petite lumière. Mira comprend que la réponse ne se trouve pas dans le passé ni dans la peur."},
+      {emoji:"💫",label:"PLANCHE 4",text:"Elle avance vers la lumière. Les ruines se transforment en jardin et une nouvelle inscription apparaît : « Le royaume se souvient de ceux qui choisissent. »"}
+    ]
+  }
+};
+let activeStory = null, activeStoryIndex = 0;
+function openStory(key){
+  activeStory = demoStories[key]; activeStoryIndex = 0;
+  if(!activeStory)return;
+  document.getElementById('story-reader').classList.add('open');
+  renderStoryScene();
+  document.body.style.overflow='hidden';
+}
+function renderStoryScene(){
+  if(!activeStory)return;
+  document.getElementById('story-reader-title').textContent=activeStory.title;
+  const scene=activeStory.scenes[activeStoryIndex];
+  const content=document.getElementById('story-reader-content');
+  content.innerHTML='';
+  const wrap=document.createElement('div');
+  if(activeStory.title.includes('Épisode')){
+    wrap.className='story-scene';
+    const emoji=document.createElement('div');emoji.className='scene-emoji';emoji.textContent=scene.emoji;
+    const label=document.createElement('small');label.textContent=scene.label;
+    const text=document.createElement('p');text.textContent=scene.text;
+    wrap.append(emoji,label,text);
+  } else {
+    wrap.className='comic-page';
+    const panel=document.createElement('div');panel.className='comic-panel';
+    const art=document.createElement('div');art.className='panel-art';art.textContent=scene.emoji;
+    const label=document.createElement('strong');label.textContent=scene.label;
+    const text=document.createElement('p');text.textContent=scene.text;
+    panel.append(label,art,text);wrap.append(panel);
+  }
+  content.append(wrap);
+  document.getElementById('story-counter').textContent=(activeStoryIndex+1)+' / '+activeStory.scenes.length;
+  document.getElementById('story-prev').disabled=activeStoryIndex===0;
+  document.getElementById('story-next').textContent=activeStoryIndex===activeStory.scenes.length-1?'Terminer ✓':'Suivant →';
+}
+function changeStory(delta){
+  if(!activeStory)return;
+  const next=activeStoryIndex+delta;
+  if(next<0)return;
+  if(next>=activeStory.scenes.length){closeStory();return;}
+  activeStoryIndex=next;renderStoryScene();
+}
+function closeStory(){document.getElementById('story-reader').classList.remove('open');document.body.style.overflow='';activeStory=null}
+
+
+// Catalogue de découverte : métadonnées seulement. Aucun bouton ne renvoie vers une plateforme externe.
+const ANILIST_ENDPOINT='https://graphql.anilist.co';
+const ONLINE_QUERY=`query ($type: MediaType!, $search: String) { Page(page: 1, perPage: 12) { media(type: $type, search: $search, sort: TRENDING_DESC, isAdult: false) { id title { romaji english } description(asHtml: false) format status seasonYear averageScore genres coverImage { large extraLarge } } } }`;
+let onlineType='ANIME';
+const onlineGrid=document.getElementById('online-grid');
+const onlineStatus=document.getElementById('online-status');
+function safeText(value){return String(value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()}
+function houseItems(){try{return JSON.parse(localStorage.getItem('templeAnimeHouseCatalog')||'[]')}catch(e){return []}}
+function openHouseItem(id){const item=houseItems().find(x=>x.id===id);if(!item)return;openHouseReader(item)}
+function renderHouseCatalog(){const root=document.getElementById('house-grid');if(!root)return;const items=houseItems();root.innerHTML='';document.getElementById('house-status').textContent=items.length?items.length+' contenu(s) prêt(s) à lire directement dans Temple anime.':'Aucun contenu ajouté au catalogue maison pour le moment. Utilise le gestionnaire ci-dessous pour ajouter des fichiers autorisés.';for(const item of items){const card=document.createElement('article');card.className='online-card';const coverWrap=document.createElement('div');coverWrap.className='online-cover-wrap';if(item.cover){const img=document.createElement('img');img.className='online-cover';img.loading='lazy';img.alt='Affiche de '+item.title;img.src=item.cover;coverWrap.append(img)}else{const art=document.createElement('div');art.className='online-cover';art.style.display='grid';art.style.placeItems='center';art.style.fontSize='3rem';art.textContent=item.type==='anime'?'▶':'▤';coverWrap.append(art)}const info=document.createElement('div');info.className='online-info';const title=document.createElement('h3');title.textContent=item.title;const meta=document.createElement('p');meta.textContent=item.type==='anime'?'Anime • Lecture intégrée':'Webtoon • Lecture intégrée';const read=document.createElement('button');read.className='btn primary';read.textContent=item.type==='anime'?'▶ Regarder ici':'▤ Lire ici';read.onclick=()=>openHouseItem(item.id);const del=document.createElement('button');del.className='btn secondary';del.style.marginLeft='6px';del.textContent='Retirer';del.onclick=()=>{if(confirm('Retirer ce contenu du catalogue de test ?')){localStorage.setItem('templeAnimeHouseCatalog',JSON.stringify(houseItems().filter(x=>x.id!==item.id)));renderHouseCatalog()}};info.append(title,meta,read,del);card.append(coverWrap,info);root.append(card)}}
+function renderOnlineCards(items){onlineGrid.innerHTML='';if(!items.length){onlineStatus.textContent='Aucun résultat trouvé. Essaie un autre titre.';return;}for(const media of items){const title=media.title?.english||media.title?.romaji||'Titre sans nom';const card=document.createElement('article');card.className='online-card';const coverWrap=document.createElement('div');coverWrap.className='online-cover-wrap';const img=document.createElement('img');img.className='online-cover';img.loading='lazy';img.alt='Affiche de '+title;img.src=media.coverImage?.extraLarge||media.coverImage?.large||'';img.onerror=()=>{img.style.display='none'};coverWrap.append(img);if(media.averageScore){const score=document.createElement('span');score.className='online-score';score.textContent='★ '+(media.averageScore/10).toFixed(1);coverWrap.append(score)}const info=document.createElement('div');info.className='online-info';const heading=document.createElement('h3');heading.textContent=title;const meta=document.createElement('p');meta.textContent=[media.format,media.seasonYear,media.status].filter(Boolean).join(' • ');const desc=document.createElement('p');const fullDesc=safeText(media.description);desc.textContent=fullDesc.slice(0,140)+(fullDesc.length>140?'…':'');const read=document.createElement('button');read.className='btn primary';const house=houseItems().find(x=>x.title.toLocaleLowerCase('fr')===title.toLocaleLowerCase('fr')&&((onlineType==='ANIME'&&x.type==='anime')||(onlineType==='MANGA'&&x.type==='webtoon')));read.textContent=house?(onlineType==='ANIME'?'▶ Regarder ici':'▤ Lire ici'):'Contenu pas encore ajouté';read.disabled=!house;read.style.opacity=house?'1':'.55';if(house)read.onclick=()=>openHouseItem(house.id);info.append(heading,meta,desc,read);card.append(coverWrap,info);onlineGrid.append(card)}onlineStatus.textContent=items.length+' fiche(s) de découverte. Les boutons de lecture ne fonctionnent que si le contenu correspondant a été ajouté au catalogue Temple anime.'}
+async function loadOnlineCatalog(){const search=document.getElementById('online-search').value.trim();onlineStatus.textContent='Chargement du catalogue…';onlineGrid.innerHTML='';try{const response=await fetch(ANILIST_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:ONLINE_QUERY,variables:{type:onlineType,search:search||null}})});if(!response.ok)throw new Error('Catalogue indisponible');const json=await response.json();if(json.errors?.length)throw new Error('Erreur du catalogue');renderOnlineCards(json.data?.Page?.media||[])}catch(error){onlineStatus.textContent='Impossible de charger les fiches de découverte. Le catalogue maison reste disponible si tu as déjà ajouté des contenus.'}}
+document.getElementById('online-search-btn').addEventListener('click',loadOnlineCatalog);
+document.getElementById('online-search').addEventListener('keydown',event=>{if(event.key==='Enter')loadOnlineCatalog()});
+document.getElementById('online-anime').addEventListener('click',()=>{onlineType='ANIME';document.getElementById('online-anime').classList.add('active');document.getElementById('online-manga').classList.remove('active');loadOnlineCatalog()});
+document.getElementById('online-manga').addEventListener('click',()=>{onlineType='MANGA';document.getElementById('online-manga').classList.add('active');document.getElementById('online-anime').classList.remove('active');loadOnlineCatalog()});
+// Lecteur intégré pour les médias ajoutés par le propriétaire dans le gestionnaire local.
+function openHouseReader(item){const viewer=document.getElementById('local-viewer');document.getElementById('viewer-title').textContent=item.title;const content=document.getElementById('viewer-content'),pages=document.getElementById('viewer-pages');content.innerHTML='';pages.style.display='none';if(item.type==='anime'){const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='metadata';video.style.maxWidth='100%';video.style.maxHeight='70vh';video.src=item.video;content.append(video)}else{const urls=(item.pages||[]).filter(Boolean);if(!urls.length){content.textContent='Aucun chapitre n’a été ajouté.'}else{currentHousePages=urls;currentHousePage=0;pages.style.display='flex';document.getElementById('prev-page').onclick=()=>showHousePage(-1);document.getElementById('next-page').onclick=()=>showHousePage(1);showHousePage(0)}}viewer.classList.add('open')}
+let currentHousePages=[],currentHousePage=0;
+function showHousePage(delta){if(!currentHousePages.length)return;currentHousePage=Math.max(0,Math.min(currentHousePages.length-1,currentHousePage+delta));const content=document.getElementById('viewer-content');content.innerHTML='';const img=document.createElement('img');img.src=currentHousePages[currentHousePage];img.alt='Page '+(currentHousePage+1);content.append(img);document.getElementById('page-count').textContent=(currentHousePage+1)+' / '+currentHousePages.length;document.getElementById('prev-page').disabled=currentHousePage===0;document.getElementById('next-page').disabled=currentHousePage===currentHousePages.length-1}
+
+document.getElementById('export-house').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(houseItems(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='temple-anime-catalogue.json';a.click();URL.revokeObjectURL(url)});
+renderHouseCatalog();loadOnlineCatalog();
+
+// Stockage local des médias importés par l'utilisateur (IndexedDB).
+const MEDIA_DB='TempleAnimeMediaDB', MEDIA_STORE='media'; let mediaDb=null, viewerUrls=[], currentImagePages=[], currentPage=0;
+function openMediaDb(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('IndexedDB indisponible dans ce navigateur.'));return}const req=indexedDB.open(MEDIA_DB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(MEDIA_STORE)){const st=db.createObjectStore(MEDIA_STORE,{keyPath:'id',autoIncrement:true});st.createIndex('createdAt','createdAt')}};req.onsuccess=()=>{mediaDb=req.result;resolve(mediaDb)};req.onerror=()=>reject(req.error||new Error('Impossible d’ouvrir le stockage local.'))})}
+function mediaTx(mode='readonly'){return mediaDb.transaction(MEDIA_STORE,mode).objectStore(MEDIA_STORE)}
+function getAllMedia(){return new Promise((resolve,reject)=>{const req=mediaTx().getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)})}
+function saveMedia(record){return new Promise((resolve,reject)=>{const req=mediaTx('readwrite').add(record);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function deleteMedia(id){return new Promise((resolve,reject)=>{const req=mediaTx('readwrite').delete(id);req.onsuccess=()=>resolve();req.onerror=()=>reject(req.error)})}
+function prettySize(bytes){if(bytes<1024)return bytes+' o';const units=['Ko','Mo','Go'];let n=bytes/1024,i=0;while(n>=1024&&i<2){n/=1024;i++}return n.toLocaleString('fr-FR',{maximumFractionDigits:1})+' '+units[i]}
+async function importMedia(files,kind){const status=document.getElementById('import-status');if(!files.length)return;status.textContent='Import en cours…';let added=0,failed=0;for(const file of files){const valid=kind==='Anime'?file.type.startsWith('video/'):(file.type.startsWith('image/')||file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf'));if(!valid){failed++;continue}try{await saveMedia({name:file.name,kind,type:file.type||'application/octet-stream',size:file.size,blob:file,createdAt:Date.now()});added++}catch(e){failed++;if(e&&e.name==='QuotaExceededError'){status.textContent='Stockage presque plein : libère de la place puis réessaie.';break}}}status.textContent=added+' fichier(s) importé(s)'+(failed?' ; '+failed+' ignoré(s) ou impossible(s) à enregistrer':'')+'.';await renderLocalMedia()}
+async function renderLocalMedia(){const root=document.getElementById('local-content-list');if(!root||!mediaDb)return;root.innerHTML='';let items=[];try{items=await getAllMedia()}catch(e){document.getElementById('storage-info').textContent='Impossible de lire le stockage local.';return}if(!items.length){root.innerHTML='<div class="notice">Tes fichiers importés apparaîtront ici.</div>'}for(const item of items){const row=document.createElement('div');row.className='local-item';const icon=document.createElement('div');icon.className='file-icon';icon.textContent=item.kind==='Anime'?'▶':(item.type==='application/pdf'||item.name.toLowerCase().endsWith('.pdf')?'PDF':'▤');const info=document.createElement('div');info.className='file-info';const title=document.createElement('strong');title.textContent=item.name;const sub=document.createElement('small');sub.textContent=item.kind+' • '+prettySize(item.size);info.append(title,sub);const open=document.createElement('button');open.className='btn primary';open.textContent='Ouvrir';open.onclick=()=>openLocalMedia(item.id);const remove=document.createElement('button');remove.className='btn secondary';remove.textContent='Supprimer';remove.onclick=async()=>{if(confirm('Supprimer « '+item.name+' » du stockage local ?')){await deleteMedia(item.id);await renderLocalMedia()}};row.append(icon,info,open,remove);root.append(row)}const total=items.reduce((sum,x)=>sum+(x.size||0),0);document.getElementById('storage-info').textContent=items.length+' fichier(s) enregistré(s) • '+prettySize(total)+' au total';if(navigator.storage&&navigator.storage.estimate){try{const est=await navigator.storage.estimate();if(est.quota)document.getElementById('storage-info').textContent+=' • quota estimé du navigateur : '+prettySize(est.quota)}catch(e){}}}
+async function openLocalMedia(id){const items=await getAllMedia(),item=items.find(x=>x.id===id);if(!item)return;closeLocalViewer();document.getElementById('viewer-title').textContent=item.name;const content=document.getElementById('viewer-content'),pages=document.getElementById('viewer-pages');content.innerHTML='';pages.style.display='none';if(item.kind==='Anime'){const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='metadata';const url=URL.createObjectURL(item.blob);viewerUrls.push(url);video.src=url;content.append(video)}else if(item.type==='application/pdf'||item.name.toLowerCase().endsWith('.pdf')){const frame=document.createElement('iframe');const url=URL.createObjectURL(item.blob);viewerUrls.push(url);frame.src=url;frame.title=item.name;content.append(frame)}else{const all=items.filter(x=>x.kind==='Webtoon'&&x.type.startsWith('image/')).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));currentImagePages=all;currentPage=Math.max(0,all.findIndex(x=>x.id===id));pages.style.display='flex';document.getElementById('prev-page').onclick=()=>showImagePage(-1);document.getElementById('next-page').onclick=()=>showImagePage(1);await showImagePage(0)}document.getElementById('local-viewer').classList.add('open')}
+async function showImagePage(delta){if(!currentImagePages.length)return;currentPage=Math.max(0,Math.min(currentImagePages.length-1,currentPage+delta));const item=currentImagePages[currentPage];const all=await getAllMedia(),full=all.find(x=>x.id===item.id);if(!full)return;const content=document.getElementById('viewer-content');content.innerHTML='';const img=document.createElement('img');const url=URL.createObjectURL(full.blob);viewerUrls.push(url);img.src=url;img.alt=full.name;content.append(img);document.getElementById('page-count').textContent=(currentPage+1)+' / '+currentImagePages.length+' • '+full.name;document.getElementById('prev-page').disabled=currentPage===0;document.getElementById('next-page').disabled=currentPage===currentImagePages.length-1}
+function closeLocalViewer(){document.getElementById('local-viewer').classList.remove('open');document.getElementById('viewer-content').innerHTML='';viewerUrls.forEach(URL.revokeObjectURL);viewerUrls=[];currentImagePages=[];currentPage=0}
+document.getElementById('anime-files').addEventListener('change',e=>{importMedia(Array.from(e.target.files||[]),'Anime');e.target.value=''});document.getElementById('toon-files').addEventListener('change',e=>{importMedia(Array.from(e.target.files||[]),'Webtoon');e.target.value=''});
+openMediaDb().then(renderLocalMedia).catch(e=>{document.getElementById('import-status').textContent='Le stockage local n’est pas disponible ici. Essaie depuis un navigateur moderne via HTTPS ou localhost.';document.getElementById('storage-info').textContent='Stockage indisponible.'});
+const search=document.getElementById('search');let activeFilters={anime:'Tous',webtoon:'Tous'};
+function applyFilters(){const q=search.value.trim().toLocaleLowerCase('fr');['anime','webtoon'].forEach(kind=>{let visible=0;document.querySelectorAll(`[data-kind="${kind}"]`).forEach(card=>{const matchesText=card.dataset.title.toLocaleLowerCase('fr').includes(q);const matchesGenre=activeFilters[kind]==='Tous'||card.dataset.genre===activeFilters[kind];const show=matchesText&&matchesGenre;card.style.display=show?'':'none';if(show)visible++});document.getElementById(kind+'-empty').style.display=visible?'none':'block'})}
+search.addEventListener('input',applyFilters);
+document.querySelectorAll('.tabs').forEach(group=>group.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{group.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');activeFilters[group.dataset.filter]=btn.dataset.value;applyFilters()})));
+document.querySelectorAll('.card').forEach(card=>card.addEventListener('click',()=>{currentTitle=card.dataset.title;document.getElementById('modal-title').textContent=card.dataset.title;document.getElementById('modal-copy').textContent=card.dataset.kind==='anime'?'Le lecteur vidéo sera intégré ici avec des épisodes dont la diffusion est autorisée.':'Le lecteur de chapitres sera intégré ici avec des pages dont la lecture est autorisée.';document.getElementById('modal').classList.add('open')}));
+let currentTitle='Temple anime';
+function addOfflineItem(title, kind, filename){
+  const key='templeAnimeOfflineDemo';
+  let items=[]; try{items=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+  if(!items.some(x=>x.title===title&&x.kind===kind)){items.unshift({title,kind,filename,date:new Date().toLocaleDateString('fr-FR')});}
+  try{localStorage.setItem(key,JSON.stringify(items.slice(0,30)))}catch(e){}
+  renderOffline();
+}
+function renderOffline(){
+  const root=document.getElementById('offline-list'); if(!root)return;
+  let items=[];try{items=JSON.parse(localStorage.getItem('templeAnimeOfflineDemo')||'[]')}catch(e){}
+  root.innerHTML='';
+  document.getElementById('offline-empty').style.display=items.length?'none':'block';
+  items.forEach((it,i)=>{
+    const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px';
+    const icon=document.createElement('div');icon.textContent=it.kind==='Anime'?'▶':'▤';icon.style.cssText='width:42px;height:42px;border-radius:10px;background:#9b6cff25;display:grid;place-items:center;font-weight:900';
+    const info=document.createElement('div');info.style.flex='1';
+    const title=document.createElement('strong');title.textContent=it.title;
+    const meta=document.createElement('div');meta.textContent=it.kind+' • fichier démo enregistré le '+it.date;meta.style.cssText='color:var(--muted);font-size:.8rem;margin-top:4px';
+    info.append(title,meta);
+    const remove=document.createElement('button');remove.className='btn secondary';remove.textContent='Retirer';remove.onclick=()=>{items.splice(i,1);localStorage.setItem('templeAnimeOfflineDemo',JSON.stringify(items));renderOffline()};
+    row.append(icon,info,remove);root.append(row);
+  });
+}
+function downloadDemo(){
+  const kind = document.getElementById('modal-copy').textContent.includes('chapitres') ? 'Webtoon' : 'Anime';
+  const safe = currentTitle.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const content = `Temple anime — ${kind}\\nTitre : ${currentTitle}\\n\\nFICHIER DE DÉMONSTRATION\\nCe fichier ne contient pas de vidéo ni de chapitre complet. Il sert à tester le bouton de téléchargement.\\n\\nPour activer les vrais téléchargements hors connexion, ajoutez au site des fichiers vidéo et des pages de webtoon dont vous détenez les droits de diffusion.`;
+  const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download=safe+'-'+kind.toLowerCase()+'-demo.txt';
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  addOfflineItem(currentTitle,kind,a.download);
+}
+function installApp(){if(window.__templePrompt){window.__templePrompt.prompt();window.__templePrompt=null;}else{alert('Pour installer Temple anime, ouvre le menu du navigateur puis choisis « Ajouter à l’écran d’accueil ».');}}
+function closeModal(){document.getElementById('modal').classList.remove('open')}function showNotice(){currentTitle='Temple anime';document.getElementById('modal-title').textContent='Fonctionnalité en préparation';document.getElementById('modal-copy').textContent='Cette maquette est la première étape. Les comptes, favoris et contenus seront ajoutés dans la version complète.';document.querySelector('.demo-screen').textContent='✦';document.getElementById('modal').classList.add('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeLocalViewer()}});
+renderOffline();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;window.__templePrompt=e;const b=document.getElementById('install-btn');if(b)b.style.display='inline-block';});
+window.addEventListener('appinstalled',()=>{const b=document.getElementById('install-btn');if(b)b.style.display='none';});
+// ===== ADMINISTRATION ET CATALOGUE PARTAGÉ =====
+
+const adminPanel = document.getElementById('admin-login-panel');
+const adminForm = document.getElementById('admin-login-form');
+const adminPassword = document.getElementById('admin-password');
+const adminStatus = document.getElementById('admin-status');
+const adminLogout = document.getElementById('admin-logout');
+const houseForm = document.getElementById('house-form');
+const chapterForm = document.getElementById('chapter-form');
+  const houseGrid = document.getElementById('house-grid');
+const houseStatus = document.getElementById('house-status');
+
+let adminAuthenticated = false;
+
+async function checkAdminSession() {
+  try {
+    const response = await fetch('/api/admin/session', {
+      credentials: 'same-origin',
+      cache: 'no-store'
+    });
+
+    const data = await response.json();
+    adminAuthenticated = data.authenticated === true;
+
+    adminPanel.hidden = adminAuthenticated;
+   chapterForm.hidden = !adminAuthenticated;
+    houseForm.hidden = !adminAuthenticated;
+    adminLogout.hidden = !adminAuthenticated;
+
+    adminStatus.textContent = adminAuthenticated
+      ? 'Connexion administrateur active.'
+      : 'Connecte-toi pour gérer les contenus.';
+
+    await loadSharedCatalog();
+  } catch (error) {
+    adminStatus.textContent = 'Impossible de vérifier la connexion.';
+  }
+}
+
+adminForm.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const password = adminPassword.value;
+  adminStatus.textContent = 'Connexion en cours…';
+
+  try {
+    const response = await fetch('/api/admin/login', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      adminStatus.textContent = data.error || 'Connexion refusée.';
+      return;
+    }
+
+    adminPassword.value = '';
+    await checkAdminSession();
+  } catch (error) {
+    adminStatus.textContent = 'Erreur de connexion au serveur.';
+  }
+});
+
+adminLogout.addEventListener('click', async () => {
+  try {
+    await fetch('/api/admin/logout', {
+      method: 'POST',
+      credentials: 'same-origin'
+    });
+  } finally {
+    adminAuthenticated = false;
+    await checkAdminSession();
+  }
+});
+
+
+async function loadSharedCatalog() {
+  try {
+    const response = await fetch('/api/works', {
+      cache: 'no-store'
+    });
+
+    if (!response.ok) throw new Error();
+
+    const works = await response.json();
+    houseGrid.replaceChildren();
+
+    if (!works.length) {
+      houseStatus.textContent =
+        'Aucun contenu ajouté au catalogue pour le moment.';
+      return;
+    }
+
+    houseStatus.textContent =
+      works.length + ' contenu(s) dans le catalogue.';
+
+    async function openWebtoonReader(work) {
+      let chapters = [];
+let activeChapter = null;
+let pages = [];
+
+try {
+  const response = await fetch(
+    `/api/works/${work.id}/chapters`,
+    { cache: 'no-store' }
+  );
+
+  if (!response.ok) {
+    throw new Error('Chargement impossible');
+  }
+
+  chapters = await response.json();
+
+  if (!Array.isArray(chapters) || !chapters.length) {
+  activeChapter = { id: 'legacy' };
+   
+    pages = Array.isArray(work.pages_json)
+    ? work.pages_json
+    : JSON.parse(work.pages_json || '[]');
+} else {
+  activeChapter = chapters[0];
+
+  pages = Array.isArray(activeChapter.pages_json)
+    ? activeChapter.pages_json
+    : JSON.parse(activeChapter.pages_json || '[]');
+  }
+
+} catch (error) {
+  alert('Impossible de charger les chapitres.');
+  return;
+}
+
+if (!pages.length) {
+  alert('Ce chapitre ne contient aucune page.');
+  return;
+}
+
+      let mode = 'vertical';
+      let progressKey =
+  `templeReaderProgress_${work.id}_${activeChapter.id}`;
+
+currentPage = Math.min(
+  Math.max(0, Number(localStorage.getItem(progressKey) || 0)),
+  pages.length - 1
+);
+
+let zoom = 1;
+      
+      try {
+        mode = localStorage.getItem('templeReaderMode') || 'vertical';
+      } catch (error) {}
+
+      const modal = document.createElement('div');
+
+      const orientationHint = document.createElement('div');
+orientationHint.textContent =
+  'Pour une meilleure expérience de lecture, nous vous recommandons le mode portrait.';
+
+orientationHint.style.cssText =
+  'display:none;text-align:center;color:#ddd;background:#25252d;border:1px solid #444;border-radius:10px;padding:8px 12px;margin:4px auto;font-size:13px;max-width:600px;box-sizing:border-box;';
+  function updateOrientationHint() {
+  orientationHint.style.display =
+    window.innerWidth > window.innerHeight
+      ? 'block'
+      : 'none';
+}
+
+window.addEventListener('resize', updateOrientationHint);
+updateOrientationHint();    
+      modal.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:99999;
+        background:#101014;
+        color:white;
+        overflow:hidden;
+        display:flex;
+        flex-direction:column;
+        padding:52px 12px 105px;
+        box-sizing:border-box;
+      `;
+         const chapterSelect = document.createElement('select');
+           chapterSelect.hidden = chapters.length === 0;
+
+      chapterSelect.style.cssText =
+  'background:#25252d;color:white;border:1px solid #555;border-radius:10px;padding:10px;margin:10px auto;display:block;';
+
+chapters.forEach(chapter => {
+  const option = document.createElement('option');
+
+  option.value = chapter.id;
+  option.textContent =
+    'Chapitre ' + chapter.chapter_number + ' — ' + chapter.title;
+
+  chapterSelect.append(option);
+});
+
+      chapterSelect.addEventListener('change', () => {
+  const selectedChapter = chapters.find(
+    chapter => String(chapter.id) === chapterSelect.value
+  );
+
+  if (!selectedChapter) return;
+
+  activeChapter = selectedChapter;
+
+  try {
+    pages = Array.isArray(selectedChapter.pages_json)
+      ? selectedChapter.pages_json
+      : JSON.parse(selectedChapter.pages_json || '[]');
+  } catch (error) {
+    alert('Impossible de lire les pages de ce chapitre.');
+    return;
+  }
+
+  if (!pages.length) {
+    alert('Ce chapitre ne contient aucune page.');
+    return;
+  }
+
+  progressKey =
+  `templeReaderProgress_${work.id}_${activeChapter.id}`;
+
+currentPage = Number(
+  localStorage.getItem(progressKey) || 0
+);
+
+renderReader();
+});
+       const chapterNav = document.createElement('div');
+
+chapterNav.style.cssText =
+  'display:flex;justify-content:space-between;gap:10px;margin:10px auto;max-width:600px;';
+
+const previousChapterBtn = document.createElement('button');
+previousChapterBtn.textContent = '←';
+previousChapterBtn.title = 'Chapitre précédent';
+previousChapterBtn.setAttribute('aria-label', 'Chapitre précédent');
+
+const nextChapterBtn = document.createElement('button');
+nextChapterBtn.textContent = '→';
+nextChapterBtn.title = 'Chapitre suivant';
+nextChapterBtn.setAttribute('aria-label', 'Chapitre suivant');
+
+[previousChapterBtn, nextChapterBtn].forEach(button => {
+  button.style.cssText =
+    'background:#25252d;color:white;border:1px solid #555;border-radius:10px;padding:10px;cursor:pointer;';
+  button.style.flex = '0 0 auto';
+  button.style.minWidth = '34px';
+});
+
+chapterNav.replaceChildren(
+  previousChapterBtn,
+  chapterSelect,
+  nextChapterBtn
+);
+   previousChapterBtn.style.order = '0';
+chapterSelect.style.order = '1';
+nextChapterBtn.style.order = '2';
+      
+chapterNav.style.display = 'flex';
+chapterNav.style.width = '100%';
+chapterNav.style.boxSizing = 'border-box';
+
+previousChapterBtn.style.flex = '0 0 40px';
+previousChapterBtn.style.width = '40px';
+
+chapterSelect.style.flex = '1 1 0';
+chapterSelect.style.width = '0';
+chapterSelect.style.minWidth = '0';
+
+nextChapterBtn.style.flex = '0 0 40px';
+nextChapterBtn.style.width = '40px';
+
+chapterNav.style.cssText =
+  'display:flex;align-items:center;gap:4px;width:100%;padding:4px 6px;box-sizing:border-box;';
+
+chapterNav.hidden = chapters.length === 0;
+      
+      function changeChapter(direction) {
+  if (!chapters.length) return;
+
+  const currentIndex = chapters.findIndex(
+    chapter => chapter.id === activeChapter.id
+  );
+
+  const nextIndex = currentIndex + direction;
+
+  if (nextIndex < 0 || nextIndex >= chapters.length) return;
+
+  const selectedChapter = chapters[nextIndex];
+
+         activeChapter = selectedChapter;
+        
+        
+        
+  pages = Array.isArray(selectedChapter.pages_json)
+    ? selectedChapter.pages_json
+    : JSON.parse(selectedChapter.pages_json || '[]');
+
+  if (!pages.length) {
+    alert('Ce chapitre ne contient aucune page.');
+    return;
+  }
+
+        updateChapterButtons();
+ 
+        progressKey =
+    `templeReaderProgress_${work.id}_${activeChapter.id}`;
+
+  currentPage = Math.min(
+    Math.max(0, Number(localStorage.getItem(progressKey) || 0)),
+    pages.length - 1
+  );
+
+  chapterSelect.value = String(activeChapter.id);
+
+  renderReader();
+}
+
+      function updateChapterButtons() {
+  const index = chapters.findIndex(
+    chapter => String(chapter.id) === String(activeChapter?.id)
+  );
+
+  previousChapterBtn.disabled = index <= 0;
+
+  nextChapterBtn.disabled =
+    index < 0 || index >= chapters.length - 1;
+
+        previousChapterBtn.style.opacity =
+  previousChapterBtn.disabled ? '0.45' : '1';
+
+nextChapterBtn.style.opacity =
+  nextChapterBtn.disabled ? '0.45' : '1';
+
+previousChapterBtn.style.cursor =
+  previousChapterBtn.disabled ? 'not-allowed' : 'pointer';
+
+nextChapterBtn.style.cursor =
+  nextChapterBtn.disabled ? 'not-allowed' : 'pointer';
+}
+
+      updateChapterButtons();
+
+      previousChapterBtn.addEventListener('click', () => {
+  changeChapter(-1);
+});
+
+nextChapterBtn.addEventListener('click', () => {
+  changeChapter(1);
+});
+      
+  const header = document.createElement('div');
+      header.style.cssText =
+  'position:absolute;top:5px;right:10px;z-index:100003;display:flex;justify-content:flex-end;align-items:center;padding:4px;background:#101014;box-sizing:border-box;';
+
+      const heading = document.createElement('h2');
+      heading.textContent = work.title;
+      heading.style.cssText =
+  'margin:0;min-width:0;flex:1;font-size:18px;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+
+      const close = document.createElement('button');
+      close.textContent = '✕ Fermer';
+      close.className = 'btn secondary';
+      
+      heading.style.fontSize = '15px';
+
+         close.style.padding = '7px 10px';
+         close.style.fontSize = '14px';
+   
+      let readerIsOpen = true;
+
+function closeReader(fromHistory = false) {
+  if (!readerIsOpen) return;
+
+  readerIsOpen = false;
+  modal.remove();
+  document.body.style.overflow = '';
+
+  window.removeEventListener('popstate', handleReaderBack);
+
+  if (!fromHistory) {
+    window.history.back();
+  }
+}
+
+function handleReaderBack() {
+  closeReader(true);
+}
+
+window.history.pushState(
+  { templeReader: work.id },
+  '',
+  window.location.href
+);
+
+window.addEventListener('popstate', handleReaderBack);
+
+close.onclick = () => closeReader(false);
+
+      header.append(close);
+  chapterNav.append(previousChapterBtn, nextChapterBtn);
+      header.style.flex = '0 0 auto';
+      const progressContainer = document.createElement('div');
+progressContainer.style.cssText =
+  'position:fixed;bottom:0;left:0;width:100%;max-width:950px;margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#101014;border-top:1px solid #38383f;box-sizing:border-box;z-index:100002;';
+
+const progressInfo = document.createElement('div');
+progressInfo.style.cssText =
+  'display:flex;justify-content:space-between;align-items:center;color:white;font-size:13px;margin-bottom:7px;';
+
+const progressLabel = document.createElement('span');
+const progressPercent = document.createElement('span');
+
+const progressTrack = document.createElement('div');
+progressTrack.style.cssText =
+  'width:100%;height:8px;background:#38383f;border-radius:20px;overflow:hidden;';
+
+const progressFill = document.createElement('div');
+progressFill.style.cssText =
+  'width:0%;height:100%;background:#16a34a;border-radius:20px;transition:width 0.2s ease;';
+
+progressTrack.append(progressFill);
+progressInfo.append(progressLabel, progressPercent);
+progressContainer.append(progressInfo, progressTrack);
+
+      
+       const toolbar = document.createElement('div');
+      toolbar.style.cssText =
+  'display:flex;justify-content:center;align-items:center;gap:3px;flex-wrap:nowrap;padding:2px 4px;width:100%;box-sizing:border-box;';
+
+      const verticalButton = document.createElement('button');
+      verticalButton.textContent = 'Défilement vertical';
+
+      const pageButton = document.createElement('button');
+      pageButton.textContent = 'Page par page';
+       const zoomOut = document.createElement('button');
+zoomOut.textContent = '−';
+
+const zoomLabel = document.createElement('span');
+zoomLabel.textContent = '100 %';
+zoomLabel.style.color = 'white';
+
+const zoomIn = document.createElement('button');
+const fullscreenButton = document.createElement('button');
+fullscreenButton.textContent = '⛶ Plein écran';
+[verticalButton, pageButton, fullscreenButton].forEach(button => {
+  button.style.cssText =
+    'flex:1 1 0;min-width:0;padding:6px 4px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+});
+      
+      zoomIn.textContent = '+';
+      
+      const content = document.createElement('div');
+      content.style.cssText =
+  'flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:auto;max-width:950px;width:100%;margin:0 auto;text-align:center;';
+
+      const navigation = document.createElement('div');
+     
+      navigation.style.cssText =
+  'display:flex;justify-content:center;align-items:center;gap:6px;padding:4px 6px 8px;flex-wrap:wrap;';
+
+navigation.style.flex = '0 0 auto';
+  navigation.style.minHeight = '48px';
+navigation.style.position = 'relative';        
+ toolbar.style.transition = 'opacity 0.25s ease';
+chapterNav.style.transition = 'opacity 0.25s ease';
+navigation.style.transition = 'opacity 0.25s ease';
+
+let readerControlsVisible = true;
+
+function toggleReaderControls() {
+  readerControlsVisible = !readerControlsVisible;
+
+  const visibility = readerControlsVisible ? '1' : '0';
+  const interaction = readerControlsVisible ? 'auto' : 'none';
+
+  [toolbar, chapterNav, navigation].forEach(element => {
+    if (readerControlsVisible) {
+      element.style.display = element.dataset.readerDisplay || '';
+      element.style.opacity = visibility;
+      element.style.pointerEvents = interaction;
+    } else {
+      element.dataset.readerDisplay = element.style.display;
+      element.style.opacity = '0';
+      element.style.pointerEvents = 'none';
+      element.style.display = 'none';
+    }
+  });
+        }  
+  content.addEventListener('click', toggleReaderControls);
+      const previous = document.createElement('button');
+      previous.textContent = '← Précédent';
+      previous.className = 'btn secondary';
+
+      const counter = document.createElement('span');
+
+      const next = document.createElement('button');
+      next.textContent = 'Suivant →';
+      next.className = 'btn primary';
+
+      function renderReader() {
+       function updateReadingProgress(pageNumber) {
+  const total = pages.length;
+  const current = Math.min(total, Math.max(0, pageNumber));
+
+  const percent = Math.round((current / total) * 100);
+  const remaining = total - current;
+
+  progressFill.style.width = percent + '%';
+  progressLabel.textContent =
+    current + ' / ' + total + ' pages parcourues';
+
+  progressPercent.textContent = percent + ' %';
+  progressPercent.style.fontWeight = 'bold';
+
+  progressLabel.title = remaining + ' pages restantes';
+  progressPercent.title = remaining + ' pages restantes';
+       } 
+        content.replaceChildren();
+      content.style.paddingBottom =
+  (progressContainer.offsetHeight + 12) + 'px';
+        localStorage.setItem(
+  progressKey,
+  String(currentPage)
+); 
+        verticalButton.disabled = false;
+pageButton.disabled = false;
+
+        verticalButton.style.opacity = '1';
+pageButton.style.opacity = '1';
+
+verticalButton.style.backgroundColor =
+  mode === 'vertical' ? '#ffffff' : '#34343d';
+
+verticalButton.style.color =
+  mode === 'vertical' ? '#111111' : '#ffffff';
+
+pageButton.style.backgroundColor =
+  mode === 'page' ? '#ffffff' : '#34343d';
+
+pageButton.style.color =
+  mode === 'page' ? '#111111' : '#ffffff';
+
+        if (mode === 'vertical') {
+          pages.forEach((url, index) => {
+            const image = document.createElement('img');
+            image.src = url;
+            image.alt = work.title + ' — page ' + (index + 1);
+            image.loading = 'eager';
+             image.style.cssText =
+  `display:block;width:${zoom * 100}%;max-width:${zoom <= 1 ? '100%' : 'none'};height:auto;object-fit:contain;box-sizing:border-box;margin:0 auto 8px;`;
+
+            content.append(image);
+          });
+            const savedScrollKey =
+  `templeReaderScroll_${work.id}_${activeChapter.id}`;
+
+
+     content.onscroll = () => {
+  if (mode === 'vertical') {
+    localStorage.setItem(
+      savedScrollKey,
+      String(content.scrollTop)
+    );
+
+    const images = Array.from(
+      content.querySelectorAll('img')
+    );
+
+    let current = 1;
+
+    images.forEach((image, index) => {
+      const imageTop =
+        image.getBoundingClientRect().top -
+        content.getBoundingClientRect().top +
+        content.scrollTop;
+
+      if (
+        imageTop <=
+        content.scrollTop + content.clientHeight / 2
+      ) {
+        current = index + 1;
+      }
+    });
+
+    if (
+      content.scrollTop + content.clientHeight >=
+      content.scrollHeight - 5
+    ) {
+      current = pages.length;
+    }
+
+    updateReadingProgress(current);
+  }
+};
+
+  
+         Promise.all(
+  Array.from(content.querySelectorAll('img')).map(
+    image => image.decode().catch(() => {})
+  )
+).then(() => {
+  const savedScroll = Number(
+    localStorage.getItem(savedScrollKey) || 0
+  );
+
+    content.scrollTop = savedScroll;
+
+  content.dispatchEvent(new Event('scroll'));
+});
+          
+  navigation.style.display = 'none';
+        } else {
+          navigation.style.cssText =
+  'display:flex;position:fixed;bottom:90px;left:0;width:100%;z-index:100001;justify-content:center;align-items:center;gap:6px;padding:8px 12px;box-sizing:border-box;flex-wrap:wrap;background:#101014;';
+
+          const image = document.createElement('img');
+          image.src = pages[currentPage];
+          image.alt =
+            work.title + ' — page ' + (currentPage + 1);
+
+          image.style.cssText =
+  `display:block;width:${zoom * 100}%;max-width:${zoom <= 1 ? '100%' : 'none'};height:auto;object-fit:contain;box-sizing:border-box;margin:auto;`;
+
+          content.append(image);
+           content.style.overflowX = 'auto';
+          counter.textContent =
+            'Page ' + (currentPage + 1) + ' / ' + pages.length;
+             updateReadingProgress(currentPage + 1);
+       
+          previous.disabled = currentPage === 0;
+          next.disabled = false;
+        }
+      }
+         zoomIn.onclick = () => {
+  zoom = Math.min(zoom + 0.25, 2.5);
+  zoomLabel.textContent = Math.round(zoom * 100) + ' %';
+  renderReader();
+};
+
+zoomOut.onclick = () => {
+  zoom = Math.max(zoom - 0.25, 0.5);
+  zoomLabel.textContent = Math.round(zoom * 100) + ' %';
+  renderReader();
+};
+   fullscreenButton.onclick = async () => {
+  try {
+    if (!document.fullscreenElement) {
+      await modal.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch (error) {
+    alert('Le plein écran n’est pas disponible sur cet appareil.');
+  }
+};
+        verticalButton.onclick = () => {
+        mode = 'vertical';
+        currentPage = 0;
+        try {
+          localStorage.setItem('templeReaderMode', mode);
+        } catch (error) {}
+        renderReader();
+      };
+
+      pageButton.onclick = () => {
+        mode = 'page';
+        currentPage = 0;
+        try {
+          localStorage.setItem('templeReaderMode', mode);
+        } catch (error) {}
+        renderReader(); 
+      };
+
+      previous.onclick = () => {
+        if (currentPage > 0) {
+          currentPage--;
+          renderReader();
+        }
+      };
+
+      next.onclick = () => {
+  if (currentPage < pages.length - 1) {
+    currentPage++;
+    renderReader();
+    return;
+  }
+
+  const chapterIndex = chapters.findIndex(
+    chapter => String(chapter.id) === String(activeChapter.id)
+  );
+
+  if (chapterIndex < chapters.length - 1) {
+    const confirmed = confirm(
+      'Vous avez terminé ce chapitre. Passer au chapitre suivant ?'
+    );
+
+    if (confirmed) {
+      changeChapter(1);
+    }
+  }
+};
+
+      toolbar.append(
+  verticalButton,
+  pageButton,
+  fullscreenButton
+);
+
+      chapterSelect.style.height = '34px';
+chapterSelect.style.padding = '4px 8px';
+chapterSelect.style.fontSize = '12px';
+chapterSelect.style.minWidth = '0';
+chapterSelect.style.flex = '1';
+      
+chapterNav.style.padding = '2px 0';
+chapterNav.style.gap = '6px';
+
+previousChapterBtn.style.padding = '8px 10px';
+nextChapterBtn.style.padding = '8px 10px';
+
+previousChapterBtn.style.fontSize = '14px';
+nextChapterBtn.style.fontSize = '14px';
+      
+      navigation.append(previous, counter, next); 
+                        
+      modal.append(
+  header,
+  toolbar,
+  orientationHint,
+  chapterNav,
+  content,
+  navigation,
+  progressContainer
+);
+      document.body.append(modal);
+      document.body.style.overflow = 'hidden';
+
+      renderReader();
+    }
+
+    works.forEach(work => {
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const title = document.createElement('h3');
+      title.textContent = work.title;
+
+      const type = document.createElement('p');
+      type.textContent = work.category;
+
+      card.append(title, type);
+
+      if (work.cover_url) {
+        const cover = document.createElement('img');
+        cover.src = work.cover_url;
+        cover.alt = 'Affiche de ' + work.title;
+        cover.loading = 'lazy';
+        cover.style.cssText =
+          'width:100%;height:auto;display:block;';
+        card.append(cover);
+      }
+
+      if (work.category === 'Webtoon') {
+        const read = document.createElement('button');
+        read.className = 'btn primary';
+        read.textContent = '▤ Lire ici';
+        read.style.marginTop = '12px';
+
+        read.addEventListener('click', () => {
+          openWebtoonReader(work);
+        });
+
+        card.append(read);
+      }
+
+      if (work.category === 'Anime' && work.video_url) {
+        const video = document.createElement('video');
+        video.src = work.video_url;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.style.width = '100%';
+        card.append(video);
+      }
+
+      if (adminAuthenticated) {
+        const remove = document.createElement('button');
+        remove.className = 'btn secondary';
+        remove.textContent = 'Supprimer';
+
+        remove.addEventListener('click', async () => {
+          if (!confirm('Supprimer « ' + work.title + ' » ?')) return;
+
+          const result = await fetch('/api/works/' + work.id, {
+            method: 'DELETE',
+            credentials: 'same-origin'
+          });
+
+          if (result.ok) {
+            await loadSharedCatalog();
+          } else {
+            alert('La suppression a échoué.');
+          }
+        });
+
+        card.append(remove);
+      }
+
+      houseGrid.append(card);
+    });
+  } catch (error) {
+    houseStatus.textContent =
+      'Impossible de charger le catalogue partagé.';
+  }
+  }
+  
+chapterForm.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!adminAuthenticated) {
+    alert('Connexion administrateur requise.');
+    return;
+  }
+
+  const workId = Number(
+    document.getElementById('chapter-work-id').value
+  );
+
+  const chapterNumber = Number(
+    document.getElementById('chapter-number').value
+  );
+
+  const title = document.getElementById('chapter-title').value.trim();
+
+  const pages = document.getElementById('chapter-pages').value
+    .split('\n')
+    .map(value => value.trim())
+    .filter(Boolean);
+
+  const status = document.getElementById('chapter-form-status');
+  status.textContent = 'Publication du chapitre en cours…';
+
+  try {
+    const response = await fetch(
+      `/api/works/${workId}/chapters`,
+      {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          chapter_number: chapterNumber,
+          title,
+          pages
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      status.textContent = data.error || 'Publication impossible.';
+      return;
+    }
+
+    status.textContent = 'Chapitre publié avec succès !';
+    chapterForm.reset();
+
+  } catch (error) {
+    status.textContent = 'Erreur de communication avec le serveur.';
+  }
+});
+
+  houseForm.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!adminAuthenticated) {
+    alert('Connexion administrateur requise.');
+    return;
+  }
+
+  const title = document.getElementById('house-title').value.trim();
+  const type = document.getElementById('house-type').value;
+  const cover = document.getElementById('house-cover').value.trim();
+  const video = document.getElementById('house-video').value.trim();
+
+  const pages = document.getElementById('house-pages').value
+    .split('\n')
+    .map(value => value.trim())
+    .filter(Boolean);
+
+  const status = document.getElementById('house-form-status');
+  status.textContent = 'Publication en cours…';
+
+  try {
+    const response = await fetch('/api/works', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, type, cover, video, pages })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      status.textContent = data.error || 'Publication impossible.';
+      return;
+    }
+
+    status.textContent = 'Contenu publié avec succès !';
+    houseForm.reset();
+    await loadSharedCatalog();
+  } catch (error) {
+    status.textContent = 'Erreur de communication avec le serveur.';
+  }
+});
+
+checkAdminSession();
+</script>
+</body>
+</html>
