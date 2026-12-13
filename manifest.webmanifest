@@ -1,0 +1,10 @@
+{
+  "name": "Temple anime",
+  "short_name": "Temple anime",
+  "description": "Animes et webtoons, avec une bibliothèque de démonstration hors ligne.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0d16",
+  "theme_color": "#10101b",
+  "icons": []
+}
